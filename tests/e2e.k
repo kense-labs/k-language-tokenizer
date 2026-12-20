@@ -13,5 +13,6 @@ fn main() {
     var many = str(""); for i in 1025 { many.append("!"); }
     assert(language_tokenizer::tokenize(many, true, a) == 2 && a.count == 11);
     b.items[1].end = 2; assert(language_tokenizer::restore(text, b, result) == 3 && result[..] == text);
+    assert(language_tokenizer::tokenize("\xcd\xb8", true, a) == 0 && a.count == 1 && a.items[0].kind == 0);
     print("E2E OK");
 }
