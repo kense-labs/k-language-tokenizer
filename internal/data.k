@@ -1,8 +1,8 @@
 // Unicode 16.0.0. Data only from https://www.unicode.org/Public/16.0.0/ucd/
 namespace data;
-fn lookup(rows: const i64[:], cp: i64) -> i64 {
+inline fn lookup(rows: const i64[:], cp: i64) -> i64 {
     var lo = 0; var hi = rows.len / 3;
-    while lo < hi { let mid = lo + (hi - lo) / 2; let i = mid * 3;
+    while lo < hi { let mid = lo + ((hi - lo) >> 1); let i = mid * 3;
         if cp < rows[i] { hi = mid; } else if cp > rows[i + 1] { lo = mid + 1; } else { return rows[i + 2]; } }
     return 0;
 }
@@ -514,7 +514,7 @@ let CATEGORY: i64[10104] = [
     194560, 195101, 15, 196608, 201546, 15, 201552, 205743, 15, 917505, 917505, 17, 917536, 917631, 17, 917760, 917999, 22, 983040, 1048573,
     29, 1048576, 1114109, 29,
 ];
-fn category(cp: i64) -> i64 { return lookup(CATEGORY[..], cp); }
+inline fn category(cp: i64) -> i64 { return lookup(CATEGORY[..], cp); }
 let WIDE: i64[366] = [
     4352, 4447, 1, 8986, 8987, 1, 9001, 9002, 1, 9193, 9196, 1, 9200, 9200, 1, 9203, 9203, 1, 9725, 9726,
     1, 9748, 9749, 1, 9776, 9783, 1, 9800, 9811, 1, 9855, 9855, 1, 9866, 9871, 1, 9875, 9875, 1, 9889,
@@ -536,4 +536,4 @@ let WIDE: i64[366] = [
     129535, 1, 129648, 129660, 1, 129664, 129673, 1, 129679, 129734, 1, 129742, 129756, 1, 129759, 129769, 1, 129776, 129784, 1,
     131072, 196605, 1, 196608, 262141, 1,
 ];
-fn wide(cp: i64) -> i64 { return lookup(WIDE[..], cp); }
+inline fn wide(cp: i64) -> i64 { return lookup(WIDE[..], cp); }
